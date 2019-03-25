@@ -1,3 +1,1 @@
-User Guide
-
-Developer Guide
+Test Sidebar
