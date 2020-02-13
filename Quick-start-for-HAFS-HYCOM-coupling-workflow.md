@@ -1,5 +1,7 @@
 Support Hera only for now
 
+***
+
 1. Obtain HAFS-HYCOM coupling workflow
 
     $ git clone --branch feature/hafs_hycom_workflow https://github.com/hafs-community/HAFS.git
