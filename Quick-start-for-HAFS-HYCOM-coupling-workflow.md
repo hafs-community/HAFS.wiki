@@ -1,4 +1,4 @@
-Support Hera only for now
+Support Hera for now
 
 ***
 
@@ -28,10 +28,17 @@ Support Hera only for now
 
     $ cp system.conf.hera system.conf
 
-    Now modify "CDSAVE" to the parent directory of HAFS
+    Now modify "CDSAVE" in system.conf to the parent directory of HAFS
 
     Please note COMgfs and COMrtofs contain GFS and RTOFS input respectively
 
 *** 
 
 4. Run workflow
+
+     $ cd HAFS/rocoto
+
+     edit "ROCOTOhafs" to the current directory in cronjob_hafa_hycom_test.sh
+
+***
+
