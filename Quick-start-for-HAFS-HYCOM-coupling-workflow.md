@@ -1,10 +1,10 @@
 1. Obtain HAFS-HYCOM coupling workflow
 
-  $ git clone --branch feature/hafs_hycom_workflow https://github.com/hafs-community/HAFS.git
+    $ git clone --branch feature/hafs_hycom_workflow https://github.com/hafs-community/HAFS.git
 
-  $ cd HAFS
+    $ cd HAFS
 
-  $ git submodule update --init --recursive
+    $ git submodule update --init --recursive
 
 ***
 
