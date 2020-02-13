@@ -10,23 +10,23 @@
 
 2. Compile:
 
- $ cd HAFS/sorc
+    $ cd HAFS/sorc
 
- $ ./build_all.sh
+    $ ./build_all.sh
 
- $ ./install_all.sh
+    $ ./install_all.sh
 
 ***
 
 3. Modify parm:
 
- $ cd HAFS/parm
+    $ cd HAFS/parm
 
- $ cp system.conf.hera system.conf
+    $ cp system.conf.hera system.conf
 
- Now modify "CDSAVE" to the parent directory of HAFS
+    Now modify "CDSAVE" to the parent directory of HAFS
 
- Please note COMgfs and COMrtofs contain GFS and RTOFS input respectively
+    Please note COMgfs and COMrtofs contain GFS and RTOFS input respectively
 
 *** 
 
