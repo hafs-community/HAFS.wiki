@@ -1,0 +1,33 @@
+1. Obtain HAFS-HYCOM coupling workflow
+
+$ git clone --branch feature/hafs_hycom_workflow https://github.com/hafs-community/HAFS.git
+
+$ cd HAFS
+
+$ git submodule update --init --recursive
+
+***
+
+2. Compile:
+
+$ cd HAFS/sorc
+
+$ ./build_all.sh
+
+$ ./install_all.sh
+
+***
+
+3. Modify parm:
+
+$ cd HAFS/parm
+
+$ cp system.conf.hera system.conf
+
+Now modify "CDSAVE" to the parent directory of HAFS
+
+Please note COMgfs and COMrtofs contain GFS and RTOFS input respectively
+
+*** 
+
+4. Run workflow
