@@ -32,9 +32,9 @@ Support Hera for now
 
     Now modify "CDSAVE" in system.conf to the parent directory of HAFS
 
-    Edit disk_project and cpu_account to match user's account
+    Edit "disk_project" and "cpu_account" in system.conf to match user's account
 
-    Please note COMgfs and COMrtofs contain GFS and RTOFS input respectively
+    Please note COMgfs and COMrtofs in system.conf contain GFS and RTOFS input respectively
 
 *** 
 
