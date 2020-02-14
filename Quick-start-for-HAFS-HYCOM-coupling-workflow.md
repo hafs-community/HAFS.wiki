@@ -20,6 +20,8 @@ Support Hera for now
 
     $ ./install_all.sh
 
+    $ ./link_fix.sh
+
 ***
 
 3. Modify parm:
