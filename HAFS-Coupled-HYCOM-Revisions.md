@@ -16,7 +16,7 @@
 
 ### HAFS Coupled HYCOM: Directly Coupled FV3-HYCOM v0.1.0
 
-[HAFS Coupled HYCOM Report v0.1.0](../HAFS-Coupled-HYCOM-Report-v0_1_0)
+[HAFS Coupled HYCOM Report v0.1.0](HAFS-Coupled-HYCOM-Report-v0_1_0)
 
  `tag: hafs_coupledhycom.v0.1.0 ` *To Be Tagged*
 
