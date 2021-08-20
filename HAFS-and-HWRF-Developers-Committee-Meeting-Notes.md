@@ -1,5 +1,6 @@
 Click on the meeting of interest to view the minutes from that day.
 
+[July 26, 2021](https://docs.google.com/document/d/1owvlj1oGo0gfg_nmBLEpHT7XwjIWG4aLC-y3ESN1tAY)  
 [June 28, 2021](https://docs.google.com/document/d/1ZBW1aIxuJxevDURy9t7BZeF2vD0_RJq36lLGtVqyCFc)  
 [June 7, 2021](https://docs.google.com/document/d/1UuAHUv426NHbPMmOTn3jHvLfmZ9onqVoAk8HQT1Mefs)  
 [May 17, 2021](https://docs.google.com/document/d/1bgYxIUKzhplKx00LbKqTq11XUxO82vZBVeVxkBZcsGw)  
