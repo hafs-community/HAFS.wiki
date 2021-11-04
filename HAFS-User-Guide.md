@@ -1,1 +1,0 @@
-HAFS User Guide
