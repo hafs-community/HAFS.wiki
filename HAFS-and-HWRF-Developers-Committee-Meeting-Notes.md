@@ -1,5 +1,6 @@
 Click on the meeting of interest to view the minutes from that day.
 
+[November 29, 2021](https://docs.google.com/document/d/1_y0kO0JMblJB1rf2zByOsL9SciXVVcqYrmAcm4MQJfM)  
 [November 2, 2021](https://docs.google.com/document/d/1_wFZlQGRB07KhmvBIoyngEUGTlC7B9CkBLaSjD2J9uI)  
 [October 18, 2021](https://docs.google.com/document/d/1qG5nSMaonWt0skwz5o750zv5JgJTvEgezp8xOgi7kEU)  
 [October 4, 2021](https://docs.google.com/document/d/1Sv7AJ9zfmkRStoY6kXhRHAuEwGw9mE1UYfcRncEJqVg)  
