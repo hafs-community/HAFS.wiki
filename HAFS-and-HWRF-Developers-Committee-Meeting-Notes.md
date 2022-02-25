@@ -1,6 +1,7 @@
 Click on the meeting of interest to view the minutes from that day.
 
 **2022**  
+[February 7, 2022](https://docs.google.com/document/d/1mHvLfqOvizJc600fXWQL11dktFN0e5zDi9gbBcWwl0g)  
 [January 10, 2022](https://docs.google.com/document/d/1IVpUs3DQQfudjZaYpiDPmhHR-7fpHOYgVDTt7k-f8AA) 
 
 **2021**  
