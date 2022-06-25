@@ -1,6 +1,8 @@
 Click on the meeting of interest to view the minutes from that day.
 
 **2022**  
+[June 13, 2022](https://docs.google.com/document/d/1X6Zi8jCmV89sALx6Q2bApFCNSoneaC05nHj8t3wGsMg)  
+[May 2, 2022](https://docs.google.com/document/d/1EWIXYFQ1FCUoLgofcGU7ovz-vje9PQ5uXwUNFtCtBnc)  
 [April 18, 2022](https://docs.google.com/document/d/1KbTEFB9gdOrFsZ0w0lEft4xx7WInTheGVbe-3E7N3rQ)  
 [April 4, 2022](https://docs.google.com/document/d/1ZdOUicv1bR40S44iwH2JP7YIaGZ6M16G2ZF6H3pOHsc)  
 [March 21, 2022](https://docs.google.com/document/d/1LaH1DBaGgC8Qu0aqbNfhNFe6SAfPSLbHE9zO1P6s8bI)  
