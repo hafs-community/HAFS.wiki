@@ -1,7 +1,7 @@
 # Getting Started
-* Developers are strongly encouraged to discuss their plans with the HAFS/HWRF Developers committee before starting work.
+* Developers are strongly encouraged to discuss their plans with the HAFS Developers committee before starting work.
   * The group meets on a roughly biweekly basis and includes EMC, DTC, and other community members. They will provide feedback on the proposed development and ensure that it is well coordinated with other efforts.
-  * Developers should contact Evan Kalina (evanDOTkalinaATnoaaDOTgov) to be added to the agenda for a future meeting.
+  * Developers should contact Kathryn Newman (knewmanATucarDOTedu) to be added to the agenda for a future meeting.
 * Developers are encouraged to perform their work in the HAFS community repositories on GitHub (e.g., https://github.com/hafs-community/HAFS). However, a developer may choose to use personal forks for their development instead.
   * Personal forks are appropriate when the development does not involve much collaboration with other HAFS developers and/or when the developer does not have write access to the hafs-community repositories.
 * Within the hafs-community/HAFS repository, developers should create a new GitHub issue with a short description of the planned work to make the community aware of it.
@@ -23,7 +23,7 @@
 * Once all testing is complete, developers should submit a pull request on GitHub. Separate pull requests are needed for each submodule that the developer changes, including all nested submodules down to the level of the change.
   * The pull request should include a concise message that explains the purpose of the changes. If the developer created an issue to describe their development, the pull request should reference the issue number.
   * The HAFS repository code owners will be tagged automatically as reviewers. The developer may also designate additional reviewers for their work.
-  * The developer should tag BinLiu-NOAA, evankalina, ZhanZhang-NOAA, and KathrynNewman as the approvers.
+  * The developer should tag BinLiu-NOAA, ZhanZhang-NOAA, KathrynNewman, and panll as the approvers.
 
 # Review and Approval
 * Reviewers are encouraged to either approve or suggest changes to the pull request within five working days when the pull request is next in line for review.
