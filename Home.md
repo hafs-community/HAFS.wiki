@@ -10,7 +10,7 @@ This wiki is a work in progress; more information will be added as time allows.
 
 See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/QuickStart.html) chapter for instructions to get started. 
 
-## HAFS Documentation and User Support
+## Documentation and User Support
 
 | Resource | Description |
 | :---    | :--- |
@@ -18,7 +18,7 @@ See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/Qu
 | Scientific Documentation (forthcoming) | In-code documentation for scientists and developers |
 | GitHub Discussions (support forthcoming) | Q & A Forum for HAFS-related questions |
 
-## HAFS Developer Information
+## Developer Information
 
 Information for developers is available on the [HAFS Code Repository Governance](https://github.com/hafs-community/HAFS/wiki/HAFS-Code-Repository-Governance) page.
 
