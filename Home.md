@@ -4,6 +4,12 @@ The HAFS repository contains source code and supporting files for the Hurricane 
 
 This wiki is a work in progress; more information will be added as time allows. 
 
+## Getting Started
+
+**Supported platforms:** Hera, Jet, Orion, WCOSS (Dell & Cray). Visit the [Prerequisites](https://hafs.readthedocs.io/en/latest/TechnicalOverview.html) section of the User's Guide for more information. 
+
+See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/QuickStart.html) chapter for instructions to get started. 
+
 ## HAFS Documentation and User Support
 
 | Resource | Description |
