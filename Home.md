@@ -18,5 +18,5 @@ Please see the [Getting Started](https://github.com/hafs-community/HAFS/wiki/Get
 
 ## Developer Information
 
-Information for developers is available on the [HAFS Code Repository Governance](https://github.com/hafs-community/HAFS/wiki/HAFS-Code-Repository-Governance) page.
+The [Contributor’s Guide](https://hafs.readthedocs.io/en/develop/ContributorsGuide/index.html) provides information on contribution standards and processes for developers interested in contributing to HAFS. 
 
