@@ -4,6 +4,8 @@ _\*This wiki is a work in progress; more information will be added as time allow
 
 This repository contains the source code and supporting files for the Hurricane Analysis and Forecast System (HAFS), which is the Unified Forecast System (UFS) Hurricane Application. HAFS is the [FV3](https://hafs.readthedocs.io/en/develop/Reference/Glossary.html#term-FV3)-based multi-scale model and data assimilation system capable of providing tropical cyclone (TC) analyses and forecasts of the inner core structure of TCs (including hurricanes and typhoons). HAFS capabilities are key to improving size and intensity predictions, as well as predictions of the large-scale environment that is known to influence a TC’s motion. HAFS development targets an operational analysis and forecast system for hurricane forecasters with reliable, robust, and skillful guidance on TC track and intensity (including rapid intensification), storm size, genesis, storm surge, rainfall, and tornadoes associated with TCs. 
 
+This wiki includes a [Getting Started](#getting-started) section with recommendations for new users. It also includes [information for developers](#developer-information) on code contributions to HAFS. 
+
 ## Contact Us 
 User Support: Gillian Petro and Joshua Kublnick (post questions under [Discussions](https://github.com/hafs-community/HAFS/discussions) or email [support.epic@noaa.gov](mailto:support.epic@noaa.gov)).
 
