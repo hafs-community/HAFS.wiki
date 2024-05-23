@@ -4,6 +4,9 @@ The HAFS repository contains source code and supporting files for the Hurricane 
 
 This wiki is a work in progress; more information will be added as time allows. 
 
+## Contact Us 
+User Support: Gillian Petro and Joshua Kublnick (post questions under [Discussions](https://github.com/hafs-community/HAFS/discussions) or email [support.epic@noaa.gov](mailto:support.epic@noaa.gov)).
+
 ## Getting Started
 
 Please see the [Getting Started](https://github.com/hafs-community/HAFS/wiki/Getting-Started) page for information on supported platforms, and visit the [User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/BuildingRunningTesting/QuickStart.html) chapter for instructions on running HAFS.
