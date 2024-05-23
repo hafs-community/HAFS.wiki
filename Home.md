@@ -18,7 +18,9 @@ Please see the [Getting Started](https://github.com/hafs-community/HAFS/wiki/Get
 
 ## Developer Information
 
-The [Contributor’s Guide](https://hafs.readthedocs.io/en/develop/ContributorsGuide/index.html) provides information on contribution standards and processes for developers interested in contributing to HAFS. 
+The [Contributor’s Guide](https://hafs.readthedocs.io/en/develop/ContributorsGuide/index.html) provides information on contribution standards and processes for developers interested in contributing to HAFS. Among other topics, it includes:
+- A chapter on [forking the HAFS repository](https://hafs.readthedocs.io/en/develop/ContributorsGuide/GitHubBasicSteps.html#fork-the-hafs-repository-and-clone-the-forked-repository-locally)
+- A chapter on [creating a Feature Branch](https://hafs.readthedocs.io/en/develop/ContributorsGuide/GitHubBasicSteps.html#create-a-feature-branch-from-the-develop-branch)
 
 ## Release Tags
 The latest operational release tag for HAFS is [hafs.v2.0.1](https://github.com/hafs-community/HAFS/releases/tag/hafs.v2.0.1). See the [Tags](https://github.com/hafs-community/HAFS/tags) page for more information on the latest release versions. Currently, community support for releases is limited, but users are welcome to adapt the release code for use in their research. 
