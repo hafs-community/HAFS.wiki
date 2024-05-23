@@ -21,4 +21,4 @@ Note that EMC performs testing on WCOSS Dell/WCOSS Cray platforms to ensure oper
 
 ## Quick Start Guide to Building and Running HAFS
 
-See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/QuickStart.html) chapter for instructions to get started.
+See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/BuildingRunningTesting/QuickStart.html) chapter for instructions to get started.
