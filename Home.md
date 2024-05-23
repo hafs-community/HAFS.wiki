@@ -1,8 +1,8 @@
 # Welcome to the HAFS wiki!
 
-The HAFS repository contains source code and supporting files for the Hurricane Analysis and Forecast System (HAFS). 
+_\*This wiki is a work in progress; more information will be added as time allows.\*_
 
-This wiki is a work in progress; more information will be added as time allows. 
+This repository contains the source code and supporting files for the Hurricane Analysis and Forecast System (HAFS), which is the Unified Forecast System (UFS) Hurricane Application. HAFS is the [FV3](https://hafs.readthedocs.io/en/develop/Reference/Glossary.html#term-FV3)-based multi-scale model and data assimilation system capable of providing tropical cyclone (TC) analyses and forecasts of the inner core structure of TCs (including hurricanes and typhoons). HAFS capabilities are key to improving size and intensity predictions, as well as predictions of the large-scale environment that is known to influence a TC’s motion. HAFS development targets an operational analysis and forecast system for hurricane forecasters with reliable, robust, and skillful guidance on TC track and intensity (including rapid intensification), storm size, genesis, storm surge, rainfall, and tornadoes associated with TCs. 
 
 ## Contact Us 
 User Support: Gillian Petro and Joshua Kublnick (post questions under [Discussions](https://github.com/hafs-community/HAFS/discussions) or email [support.epic@noaa.gov](mailto:support.epic@noaa.gov)).
@@ -20,6 +20,8 @@ Please see the [Getting Started](https://github.com/hafs-community/HAFS/wiki/Get
 | [GitHub Discussions](https://github.com/hafs-community/HAFS/discussions/categories/q-a) (support forthcoming) | Q & A Forum for HAFS-related questions |
 
 ## Developer Information
+
+HAFS aims to provide an advanced analysis and forecast system for cutting-edge research on modeling, physics, data assimilation, and coupling to earth system components for high-resolution TC predictions. Currently, HAFS is under active development with collaborative efforts among NCEP/EMC, AOML, GFDL, GSL, ESRL/NESII, OFCM/AOC, DTC, NCAR, and the broader research community.
 
 The [Contributor’s Guide](https://hafs.readthedocs.io/en/develop/ContributorsGuide/index.html) provides information on contribution standards and processes for developers interested in contributing to HAFS. Among other topics, it includes:
 - A chapter on [forking the HAFS repository](https://hafs.readthedocs.io/en/develop/ContributorsGuide/GitHubBasicSteps.html#fork-the-hafs-repository-and-clone-the-forked-repository-locally)
