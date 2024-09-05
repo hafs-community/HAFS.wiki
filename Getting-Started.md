@@ -27,3 +27,9 @@ Note that EMC performs testing on WCOSS Dell/WCOSS Cray platforms to ensure oper
 ## Quick Start Guide to Building and Running HAFS
 
 See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/BuildingRunningTesting/QuickStart.html) chapter for instructions to get started.
+
+## The HAFS Hierarchical Repository Structure
+
+This map of HAFS and its submodules is up to date as of 09/05/2024; it is recommended that developers using HAFS check the `.gitmodules` file in the root directory for the most recent submodules and their current hashes/branches.
+
+<img src='images/HAFSRepositoryStructure.png' width='75%'>
