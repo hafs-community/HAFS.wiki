@@ -32,4 +32,4 @@ See the [HAFS User's Guide Quick Start](https://hafs.readthedocs.io/en/latest/Bu
 
 This map of HAFS and its submodules is up to date as of 09/05/2024; it is recommended that developers using HAFS check the `.gitmodules` file in the root directory for the most recent submodules and their current hashes/branches.
 
-<img src='images/HAFSRepositoryStructure.png' width='75%'>
+<img src='images/HAFSRepositoryStructure.png' width='75%' rotate="-90">
