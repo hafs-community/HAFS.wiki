@@ -1,6 +1,4 @@
-## **HAFS Related Publications**
-
-### **Journal articles, books, chapters, reports, manuals and dissertations**
+## **Journal articles, books, chapters, reports, manuals and dissertations**
 
 * Peng, J., Z. Zhang, W. Wang, R. Panda, B. Liu, Y. Weng, A. Mehra, V. Tallapragada, X. Zhang, S. Gopalakrishnan, W. Komaromi, and A. Poyer, 2024: HAFS Ensemble Forecast in AWS. *Front. Earth Sci.,* **12,** 1396612, [https://doi.org/10.3389/feart.2024.1396612](https://doi.org/10.3389/feart.2024.1396612).  
 * Shin, J., Z. Zhang, B. Liu, Y. Weng, Q. Liu, A. Mehra, and V. Tallapragada, 2024: The implementation of cloud and vertical velocity relocation/cycling system in the vortex initialization of the HAFS. *Atmosphere,* **15,** 1006, [https://doi.org/10.3390/atmos15081006](https://doi.org/10.3390/atmos15081006).  
@@ -33,4 +31,4 @@
 * Dong, J., B. Liu, Z. Zhang, W. Wang, L. Zhu, C. Zhang, K. Wu, A. Hazelton, X. Zhang, A. Mehra, and V. Tallapragada, 2020: Hurricane Analysis and Forecast System (HAFS) Stand-Alone Regional (SAR) model: Real-time experiments for 2019 North Atlantic hurricane season. *2020 WMO WGNE Blue Book*, Section 5, p4, [https://wgne.net/bluebook/uploads/2020/docs/05\_Dong\_Jili\_HurricaneForecasts.pdf](https://wgne.net/bluebook/uploads/2020/docs/05_Dong_Jili_HurricaneForecasts.pdf).  
 * Marks, F., N. Kurkowski, M. DeMaria, and M. Brennan, 2018: Hurricane Forecast Improvement Program Five-Year Plan: 2019-2024. *Proposed Framework for Addressing Section 104 of the Weather Research Forecasting Innovation Act of 2017,* 86pp, [https://vlab.noaa.gov/documents/17693964/36850282/hfip-strategic-plan-20190625-final.pdf](https://vlab.noaa.gov/documents/17693964/36850282/hfip-strategic-plan-20190625-final.pdf).
 
-### **Conference abstracts and presentations**
+## **Conference abstracts and presentations**
