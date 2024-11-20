@@ -407,7 +407,7 @@ For uncoupled (atmosphere-only) forecast, all_tasks = atm_tasks<br/>
 >
 >Model physics time step: dt_atmos (same for parent and nest)<br/>
 Dynamic time step: dt_atmos/k_split (different for parent and nest)<br/>
-Acoustic time step: dt_atmos/kplit/n_split (different for parent and nest)<br/>
+Acoustic time step: dt_atmos/k_split/n_split (different for parent and nest)<br/>
 Internal tracker time interval: ntrack*dt_atmos
 
 
