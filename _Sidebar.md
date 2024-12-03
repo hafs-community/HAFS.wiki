@@ -2,5 +2,5 @@
 ### [Getting Started](https://github.com/hafs-community/HAFS/wiki/Getting-Started)
 ### [HAFS User's Guide](https://hafs.readthedocs.io/en/develop/)
 ### [HAFS Contribution Guidelines](https://hafs.readthedocs.io/en/develop/ContributorsGuide/index.html)
-### [HAFS-Related Publications](https://github.com/hafs-community/HAFS/wiki/HAFS-Related-Publications)
+### [HAFS-Related Publications](https://github.com/hafs-community/HAFS/wiki/HAFS%E2%80%90Related-Publications)
 ### [HAFS Online Mini Tutorial](https://github.com/hafs-community/HAFS/wiki/HAFS-Online-Mini-Tutorial)
