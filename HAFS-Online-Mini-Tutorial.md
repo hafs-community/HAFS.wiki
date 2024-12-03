@@ -36,8 +36,8 @@ This section provides the instructions to obtain the source code from the HAFS G
 Before cloning the HAFS repository, you will need to create a directory to copy the source code and run HAFS to keep the tutorial tests separate from other work: 
 
 ```
-$ mkdir -p /path-of-hafs-directory/<br/>
-$ cd /path-of-hafs-directory/<br/>
+$ mkdir -p /path-of-hafs-directory/
+$ cd /path-of-hafs-directory/
 ```
 
 ### 2. Cloning the HAFS Github repository
@@ -60,7 +60,7 @@ This HAFS online mini tutorial is based on the HFIP NCAS-M HAFS Summer Colloquiu
 After cloning and checking out the tutorial branch, go to the sorc directory to build and install HAFS:<br/>
 
 ```
-$ cd /path-of-hafs-directory/sorc<br/>
+$ cd /path-of-hafs-directory/sorc
 $ ./install_hafs.sh > install_hafs.log 2>&1
 ```
 
@@ -159,11 +159,7 @@ Hurricane Ida made landfall near Port Fourchon, Louisiana, on August 29, 2021, a
 Ida is one of the costliest Atlantic hurricanes in the United States, having caused at least $75.25 billion (2021 USD) in damages.
 A total of 107 deaths were attributed to Ida, including 87 in the USA and 20 in Venezuela. In this tutorial, you will generate a 12-h forecast for cycle 20210827 12Z of Hurricane Ida 09L 2021, using different HAFS configurations. </br>
 
-[[Pictures/Picture1.png]]***Figure (a)** Best track positions for Hurricane Ida, 26 August–1 September 2021. **(b)** Selected wind observations and best track maximum sustained surface wind speed curve for Hurricane Ida, 26 August–1 September 2021. **(c)** NWS WSR-88D radar reflectivity of Ida making landfall at 1658 UTC 29 August. Courtesy of NWS WFO Lake Charles.  Source: [NHC report](https://www.nhc.noaa.gov/data/tcr/AL092021_Ida.pdf)*
-
-
-
-
+[[Pictures/Picture1.png]] ***Figure (a)** Best track positions for Hurricane Ida, 26 August–1 September 2021. **(b)** Selected wind observations and best track maximum sustained surface wind speed curve for Hurricane Ida, 26 August–1 September 2021. **(c)** NWS WSR-88D radar reflectivity of Ida making landfall at 1658 UTC 29 August. Courtesy of NWS WFO Lake Charles.  Source: [NHC report](https://www.nhc.noaa.gov/data/tcr/AL092021_Ida.pdf)*
 
 
 ### Test 0: Regional standalone 6km resolution storm-focused configuration
@@ -188,17 +184,12 @@ You can find detailed information about the HAFS workflow [here](https://vlab.no
 #### Checking the cronjob driver
 
 To run HAFS with the configuration described above we are going to use the cronjob driver _cronjob_hafs_tutorial_test0.sh_. To do so you will first have to change into the rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the HOMEhafs dir is correct. 
-
-$ cd /path-of-hafs-directory/rocoto<br/>
-$ vi cronjob_hafs_tutorial_test0.sh<br/>
-
-
-
+```
+$ cd /path-of-hafs-directory/rocoto
+$ vi cronjob_hafs_tutorial_test0.sh
+```
 
 ![Picture3](https://github.com/user-attachments/assets/12e2f9d7-c86d-468a-8584-ac0d4ebd8732)
-
-
-
 
 As shown in the example above, the cronjob driver establishes the cycle and storm to be run and configuration.<br/>
 
@@ -226,18 +217,21 @@ target_lat: center latitude of the highest resolution tile
 After reviewing the configuration, it is time to run the driver. To do so, go to the rocoto directory and execute the driver. <br/>
 
 1. Manually:<br/>
-   $ ./cronjob_hafs_tutorial_test0.sh
+   `$ ./cronjob_hafs_tutorial_test0.sh`
    
 2. Set up a cron task to run periodically:<br/>
-   On Hercules, cron is only available on the hercules-login-1 node<br/>
-   $ ssh hercules-login-1<br/>
-   $ crontab -e <br/>
+   On Hercules, cron is only available on the hercules-login-1 node.
+   ```
+   $ ssh hercules-login-1
+   $ crontab -e
+   ```
    > */4 * * * * /bin/sh -l -c /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test0.sh >> /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test0.log 2>&1
- <br/>
 
 To check the rocoto workflow related files, after running the driver, use the following command to list the files for experiment hafs_202405_tutorial_test0 for storm 09L and cycle 2021082712: 
 
+```
 $ ls -1 hafs-hafs_202405_tutorial_test0-09L-2021082712*
+```
 
 The following files should be generated:
 >hafs-hafs_202405_tutorial_test0-09L-2021082712.db <br/>
@@ -252,90 +246,114 @@ The cronjob driver should also have submitted the launch or other jobs/tasks.
 
 #### Checking and monitoring the Rocoto workflow 
 
-You can check the Slurm jobs through "squeue":<br/>
-
+You can check the Slurm jobs through "squeue":
+```
 $ squeue -u ${USER}
+```
 
 You can use Rocoto commands to check the status and rewind the Rocoto worflow taks. For example:
 
-$ rocotostat -w hafs-hafs_202405_tutorial_test0-09L-2021082712.xml -d hafs-hafs_202405_tutorial_test0-09L-2021082712.db<br/>
+```
+$ rocotostat -w hafs-hafs_202405_tutorial_test0-09L-2021082712.xml -d hafs-hafs_202405_tutorial_test0-09L-2021082712.db
+```
 
 ![Picture5](https://github.com/user-attachments/assets/e135b391-4218-4ba0-b6ac-2a952f18b6c2)
 
 
-For more information about rocoto: <br/>
-https://github.com/christopherwharrop/rocoto/ <br/>
-https://christopherwharrop.github.io/rocoto/ <br/>
+For more information about Rocoto:
+- https://github.com/christopherwharrop/rocoto/
+- https://christopherwharrop.github.io/rocoto/
 
-You can also check the status of the rocoto workflow and rewind failed tasks with rocoto/rocoto_util.sh:
+You can also check the status of the Rocoto workflow and rewind failed tasks with rocoto/rocoto_util.sh:
 
-$ ./rocoto_utils.sh [-a | -f | -r | -s]<br/>
--a: check all active (SUBMITTING|QUEUED|RUNNING|DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks<br/>
--f: check all failed (DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks<br/>
--r: check and rewind all failed (DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks<br/>
--s: check status for all tasks<br/>
+```
+$ ./rocoto_utils.sh [-a | -f | -r | -s]
+```
+- `-a`: check all active (SUBMITTING|QUEUED|RUNNING|DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks
+- `-f`: check all failed (DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks
+- `-r`: check and rewind all failed (DEAD|UNKNOWN|FAILED|UNAVAILABLE) tasks
+- `-s`: check status for all tasks
 
 You can use the script for a specific workflow as follows:<br/>
 
-- Check active tasks for a specific workflow:<br/>
-  - $ ./rocoto_util.sh -a hafs-hafs_202405_tutorial_test0-09L-2021082712<br/>
-* Check task status for a specific workflow:<br/>
-  - $ ./rocoto_util.sh -s hafs-hafs_202405_tutorial_test0-09L-2021082712<br/>
-- Rewind failed tasks for a specific workflow:<br/>
-  - $ ./rocoto_util.sh -r hafs-hafs_202405_tutorial_test0-09L-2021082712<br/>
+- Check active tasks for a specific workflow:
+  - `$ ./rocoto_util.sh -a hafs-hafs_202405_tutorial_test0-09L-2021082712`
+- Check task status for a specific workflow:
+  - `$ ./rocoto_util.sh -s hafs-hafs_202405_tutorial_test0-09L-2021082712`
+- Rewind failed tasks for a specific workflow:
+  - `$ ./rocoto_util.sh -r hafs-hafs_202405_tutorial_test0-09L-2021082712`
 
-Alternatively, you can check active tasks, all task status and rewind all failed tasks for all workflows under current directory as follows:<br/>
-
-- $ ./rocoto_util.sh -a<br/>
-* $ ./rocoto_util.sh -s<br/>
-- $ ./rocoto_util.sh -r<br/>
+Alternatively, you can check active tasks, all task status and rewind all failed tasks for all workflows under current directory as follows:
+- `$ ./rocoto_util.sh -a`
+- `$ ./rocoto_util.sh -s`
+- `$ ./rocoto_util.sh -r`
 
 #### Checking workflow running directories and job logs
 
 ##### Check Job logs 
 
-When running HAFS, it might be necessary to check the jobs log files. Typically the log files are located in the WORKhafs directory with the following naming convention: <br/>
+When running HAFS, it might be necessary to check the jobs log files. Typically the log files are located in the `WORKhafs` directory with the following naming convention:
+```
+WORKhafs=/CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id
+```
 
-WORKhafs=/CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id <br/>
+To find the directory:
+```
+$ cat /path-of-hafs-directory/parm/system.conf
+```
 
-To find the directory:<br/>
-$ cat /path-of-hafs-directory/parm/system.conf <br/>
+Search for `CDSCRUB` and list files:
+```
+$ ls /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id
+```
 
-Search for CDSCRUB and list files: <br/>
+For example, in Hercules, when running experiment hafs_202405_tutorial_test0 for Ida (09L) for cycle 2021082712 in directory:
+```
+HOMEhafs=/work2/noaa/hwrf/tutorial/save/${USER}/hafs_202405
+```
 
-$ ls /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id <br/>
+The log files are located in the directory:
+```
+WORKhafs=/work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/2021082712/09L
+```
 
-For example, in Hercules when running experiment hafs_202405_tutorial_test0 for Ida (09L) for cycle 2021082712 in directory:<br/>
-HOMEhafs=/work2/noaa/hwrf/tutorial/save/${USER}/hafs_202405 <br/>
-
-The log files are located in the directory:<br/>
-WORKhafs=/work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/2021082712/09L <br/>
-
-To list the log files:<br/>
-$ ls /work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/2021082712/09L <br/>
+To list the log files:
+```
+$ ls /work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/2021082712/09L
+```
 
 ![Picture6](https://github.com/user-attachments/assets/2ba61b9e-f3c7-4a2f-aaa1-4115c18f2185)
 
 
-##### Check workflow products under COMhafs
+##### Check workflow products under `COMhafs`
 
-The workflow products are located under the COMhafs directory with the following naming convention:<br/> 
-COMhafs=/CDSCRUB_directory/com/experiment_name/cycle_date_and_time/storm_id <br/>
+The workflow products are located under the COMhafs directory with the following naming convention:
+``` 
+COMhafs=/CDSCRUB_directory/com/experiment_name/cycle_date_and_time/storm_id
+```
 
-To find the directory:<br/>
-$ cat /path-of-hafs-directory/parm/system.conf <br/>
+To find the directory:
+```
+$ cat /path-of-hafs-directory/parm/system.conf
+```
 
-Search for CDSCRUB: <br/>
+Search for CDSCRUB:
+```
+$ ls /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id
+```
 
-$ ls /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id <br/>
+For example, in Hercules when running experiment `hafs_202405_tutorial_test0` for Ida (09L) for cycle 2021082712 in directory:
+```
+HOMEhafs=/work2/noaa/hwrf/tutorial/save/${USER}/hafs_202405
+```
 
-For example, in Hercules when running experiment hafs_202405_tutorial_test0 for Ida (09L) for cycle 2021082712 in directory:<br/>
-HOMEhafs=/work2/noaa/hwrf/tutorial/save/${USER}/hafs_202405 <br/>
-
-The workflow products are located in the directory:<br/>
-COMhafs=/work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/com/2021082712/09L <br/>
-
-$ ls /work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/com/2021082712/09L <br/>
+The workflow products are located in the directory:
+```
+COMhafs=/work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/com/2021082712/09L
+```
+```
+$ ls /work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/com/2021082712/09L
+```
 
 ![Picture7](https://github.com/user-attachments/assets/f3f2b7b2-a46c-4cb0-baa3-28c9fd1c854a)
 
@@ -344,30 +362,39 @@ $ ls /work2/noaa/hwrf/tutorial/scrub/${USER}/hafs_202405_tutorial_test0/com/2021
 
 After successfully running HAFS, check forecast job log and results, and use ncview to view forecast history outputs (atmfhhh.nc,sfcfhhh.nc, e.g.).<br/>
 
-Load the necessary modules:<br/>
-$ module load intel-oneapi-compilers/2024.1.0 <br/>
-$ module load ncview <br/>
-$ module list <br/>
+Load the necessary modules:
+```
+$ module load intel-oneapi-compilers/2024.1.0
+$ module load ncview
+$ module list
+```
 
 Change into the directory with the results:
+```
+$ cd /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id/forecast
+```
 
-$ cd /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id/forecast <br/>
+To check the forecast job log, you can use the following command:
+```
+$ vi forecast.log
+```
 
-To check the forecast job log, you can use the following command: <br/>
-$ vi forecast.log <br/>
+To use ncview to view forecast output you can use the following command:
+```
+$ ncview NETCDF_FORMAT_FILE
+```
 
-To use ncview to view forecast output you can use the following command:<br/> 
-$ ncview NETCDF_FORMAT_FILE <br/>
-
-For example:<br/>
-$ ncview atmf012.nc  <br/>
-$ ncview sfcf012.nc  <br/>
+For example:
+```
+$ ncview atmf012.nc
+$ ncview sfcf012.nc
+```
 
 This will show the 12-h forecast results.
 
 ### Test 1: Regional storm-focused moving-nesting configuration
 
-The test described in this section is similar to Test 0, but using a moving nest. This test uses a 12-km resolution parent domain with a 4-km resolution storm-following moving nest. For initial conditions (IC), the test will use the GFS NetCDF format analysis, and the 0.25 degree resolution grib2 format forecast for lateral boundary conditions (LBC). The test is a cold start run from GFS, and vortex initialization or data assimilation will not be used. The test uses an atmospheric-only configuration, with no ocean coupling, and employs a HAFSv2A-like NATL physics suite (with Thompson microphysics). The workflow is similar to the workflow for Test 0, with the addition of the atm_prep_mvnest job.  <br/>
+The test described in this section is similar to Test 0, but using a moving nest. This test uses a 12-km resolution parent domain with a 4-km resolution storm-following moving nest. For initial conditions (IC), the test will use the GFS NetCDF format analysis, and the 0.25 degree resolution grib2 format forecast for lateral boundary conditions (LBC). The test is a cold start run from GFS, and vortex initialization or data assimilation will not be used. The test uses an atmospheric-only configuration, with no ocean coupling, and employs a HAFSv2A-like NATL physics suite (with Thompson microphysics). The workflow is similar to the workflow for Test 0, with the addition of the atm_prep_mvnest job. <br/>
 
 ```mermaid
 graph LR;
@@ -387,12 +414,14 @@ You can find more information about HAFS dynamics and moving nests [here](https:
 
 To run HAFS with the configuration described above we are going to use the cronjob driver _cronjob_hafs_tutorial_test1.sh_. To do so you will first have to change into the rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the HOMEhafs dir is correct. 
 
-$ cd /path-of-hafs-directory/rocoto <br/>
-$ vi cronjob_hafs_tutorial_test1.sh<br/>
+```
+$ cd /path-of-hafs-directory/rocoto
+$ vi cronjob_hafs_tutorial_test1.sh
+```
 
 #### Reviewing the configuration 
 
-Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the parm directory and check the configuration file defined in the cronjob driver _hafs_tutorial_test1.conf_.<br/>
+Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the `parm` directory and check the configuration file defined in the cronjob driver `hafs_tutorial_test1.conf`.
 
 | [grid]               | [grid_mvnest1rest]           | [forecast] |
 |----------------------|-----------------------------|------------|
@@ -424,16 +453,17 @@ Internal tracker time interval: ntrack*dt_atmos
 After reviewing the configuration, it is time to run the driver. To do so change back into the rocoto directory and execute the driver. <br/>
 
 1. Manually:<br/>
-   $ ./cronjob_hafs_tutorial_test1.sh
+   `$ ./cronjob_hafs_tutorial_test1.sh`
    
 2. Set up a cron task to run periodically:<br/>
-   On Hercules, cron is only available on the hercules-login-1 node<br/>
-   $ ssh hercules-login-1<br/>
-   $ crontab -e <br/>
+   On Hercules, cron is only available on the hercules-login-1 node
+   ```
+   $ ssh hercules-login-1
+   $ crontab -e
+   ```
    > */4 * * * * /bin/sh -l -c /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test1.sh >> /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test1.log 2>&1
- <br/>
 
-The cronjob driver should also have submitted the launch or other jobs/tasks, including the atm_prep_mvnest task.<br/>
+The cronjob driver should also have submitted the launch or other jobs/tasks, including the `atm_prep_mvnest` task.
 
 ### Test 2: Regional storm-focused moving-nesting configuration with HFSB-like physics
 
@@ -444,66 +474,78 @@ More information about HAFS physics can be found [here](https://vlab.noaa.gov/do
 
 #### Checking the cronjob driver
 
-To run HAFS with the configuration described above we are going to use the cronjob driver _cronjob_hafs_tutorial_test2.sh_. To do so you will first have to change into the rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the HOMEhafs dir is correct. 
+To run HAFS with the configuration described above we are going to use the cronjob driver `cronjob_hafs_tutorial_test2.sh`. To do so you will first have to change into the Rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the `HOMEhafs` directory is correct. 
 
-$ cd /path-of-hafs-directory/rocoto <br/>
-$ vi cronjob_hafs_tutorial_test2.sh<br/>
+```
+$ cd /path-of-hafs-directory/rocoto
+$ vi cronjob_hafs_tutorial_test2.sh
+```
 
 #### Reviewing the configuration 
 
-Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the parm directory and check the configuration file defined in the cronjob driver _hafs_tutorial_test2.conf_<br/>
+Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the `parm` directory and check the configuration file defined in the cronjob driver `hafs_tutorial_test2.conf`
 
-To see the differences between the configuration of Test 1 and Test 2, use the following command to list the differences: <br/>
-
-$ diff hafs_tutorial_test1.conf hafs_tutorial_test2.conf 
+To see the differences between the configuration of Test 1 and Test 2, use the following command to list the differences:
+```
+$ diff hafs_tutorial_test1.conf hafs_tutorial_test2.conf
+```
 
 #### Running the cronjob driver 
 
 After reviewing the configuration, it is time to run the driver. To do so change back into the rocoto directory and execute the driver. The cronjob driver should also have submitted the launch or other jobs/tasks.  <br/>
 
 1. Manually:<br/>
-   $ ./cronjob_hafs_tutorial_test2.sh
+   `$ ./cronjob_hafs_tutorial_test2.sh`
    
 2. Set up a cron task to run periodically:<br/>
-   On Hercules, cron is only available on the hercules-login-1 node<br/>
-   $ ssh hercules-login-1<br/>
-   $ crontab -e <br/>
+   On Hercules, cron is only available on the hercules-login-1 node
+   ```
+   $ ssh hercules-login-1
+   $ crontab -e
+   ```
    > */4 * * * * /bin/sh -l -c /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test2.sh >> /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test2.log 2>&1
- <br/>
 
 #### Modifying Physics in HAFS 
 
-To modify physics in HAFS:<br/>
+To modify physics in HAFS:
 
-1. Create a CCPP suite with the schemes you want<br/>
-2. Compile the code with this suite<br/>
-3. Modify the namelists<br/>
+1. Create a CCPP suite with the schemes you want
+1. Compile the code with this suite
+1. Modify the namelists
 
-The model physics schemes are located under:<br/>
-$ cd /path-of-hafs-directory/sorc/hafs_forecast.fd/FV3/CCPP/physics/physics<br/>
-$ ls -la <br/>
+The model physics schemes are located under:
+```
+$ cd /path-of-hafs-directory/sorc/hafs_forecast.fd/FV3/CCPP/physics/physics
+$ ls -la
+```
 
-To look at, for example, PBL scheme codes:<br/>
-$ cd PBL<br/>
-$ cd SATMEDMF<br/>
-$ ls -la<br/>
+To look at, for example, PBL scheme codes:
+```
+$ cd PBL
+$ cd SATMEDMF
+$ ls -la
+```
 
-The model CCPP suites are located under:<br/>
-$ cd /path-of-hafs-directory/sorc/hafs_forecast.fd/FV3/CCPP/suites<br/>
-$ ls -l <br/>
+The model CCPP suites are located under:
+```
+$ cd /path-of-hafs-directory/sorc/hafs_forecast.fd/FV3/CCPP/suites
+$ ls -l
+```
 
-To view and modify the model namelists change into the parm directory:<br/>
-$ cd /path-of-hafs-directory/parm/forecast<br/>
-$ cd regional <br/>
-$ ls <br/>
+To view and modify the model namelists change into the parm directory:
+```
+$ cd /path-of-hafs-directory/parm/forecast
+$ cd regional
+$ ls
+```
 
-To view and modify, for example namelist input.nml.tmp: <br/>
-$ vi input.nml.tmp <br/>
+To view and modify, for example namelist `input.nml.tmp`: <br/>
+`$ vi input.nml.tmp`
 
 
 ### Test 3: Vortex initialization/Data assimilation (VI/DA) and MOM6 coupling configuration
 
-This practical test explores a coupled configuration with VI and DA. Similar to Test 1, this test uses a moving nest. The parent domain has a 12-km resolution, and the moving nest has a 4-km resolution. This test uses VI and MOM6 ocean coupling, but DA is disabled and one-way wave (WW3) coupling turned off. The workflow now includes tasks atm_init, atm_vi, analysis_merge, ocn_prep and ocn_post.<br/>
+This practical test explores a coupled configuration with VI and DA. Similar to Test 1, this test uses a moving nest. The parent domain has a 12-km resolution, and the moving nest has a 4-km resolution. This test uses VI and MOM6 ocean coupling, but DA is disabled and one-way wave (WW3) coupling turned off. The workflow now includes tasks `atm_init`, `atm_vi`, `analysis_merge`, `ocn_prep` and `ocn_post`.
 
 ```mermaid
 graph LR;
@@ -519,58 +561,61 @@ graph LR;
     archive-->launch;
 ```
 
-* atm_init: Interpolates GFS analysis into model grid<br/>
-* atm_vi: Conducts VI<br/>
-* analysis_merge: Merges VI output data into GFS background analysis to prepare the forecast input file<br/>
-* ocn_prep: Prepares RTOFs input data for MOM6<br/>
-* ocn_post: Generates ocean products<br/>
+* atm_init: Interpolates GFS analysis into model grid
+* atm_vi: Conducts VI
+* analysis_merge: Merges VI output data into GFS background analysis to prepare the forecast input file
+* ocn_prep: Prepares RTOFs input data for MOM6
+* ocn_post: Generates ocean products
 
-More information on VI can be found [here](https://vlab.noaa.gov/documents/17693964/37831891/JungHoon_Shin_and_Chuan-Kai_Wang_2_HAFS_vortex_initialization.pdf) and the practical session [here](https://vlab.noaa.gov/documents/17693964/37831891/JungHoon_Shin_Maria_Aristizabal_Bin_Liu_2_Practical_session_coupled_configuration_with_VI_a.pdf). <br/>
+More information on VI can be found [here](https://vlab.noaa.gov/documents/17693964/37831891/JungHoon_Shin_and_Chuan-Kai_Wang_2_HAFS_vortex_initialization.pdf) and the practical session [here](https://vlab.noaa.gov/documents/17693964/37831891/JungHoon_Shin_Maria_Aristizabal_Bin_Liu_2_Practical_session_coupled_configuration_with_VI_a.pdf).
 
 #### Checking the cronjob driver
 
-To run HAFS with the configuration described above we are going to use the cronjob driver _cronjob_hafs_tutorial_test3.sh_. To do so you will first have to change into the rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the HOMEhafs dir is correct. 
-
-$ cd /path-of-hafs-directory/rocoto <br/>
-$ vi cronjob_hafs_tutorial_test3.sh<br/>
+To run HAFS with the configuration described above we are going to use the cronjob driver `cronjob_hafs_tutorial_test3.sh`. To do so you will first have to change into the Rocoto directory where the cronjob driver is located, and check that the script has the right information, making sure that the `HOMEhafs` directory is correct. 
+```
+$ cd /path-of-hafs-directory/rocoto
+$ vi cronjob_hafs_tutorial_test3.sh
+```
 
 #### Reviewing the configuration 
 
-Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the parm directory and check the configuration file defined in the cronjob driver _../parm/tutorial/hafs_tutorial_test3.conf_.<br/>
+Before running the cronjob driver, we are going to review the configuration of the run, to make sure it matches the intended configuration. To do so, we change into the parm directory and check the configuration file defined in the cronjob driver `../parm/tutorial/hafs_tutorial_test3.conf`.
 
 #### Running the cronjob driver 
 
-After reviewing the configuration, it is time to run the driver. To do so change back into the rocoto directory and execute the driver. <br/>
+After reviewing the configuration, it is time to run the driver. To do so change back into the rocoto directory and execute the driver.
 
 1. Manually:<br/>
-   $ ./cronjob_hafs_tutorial_test3.sh
+   `$ ./cronjob_hafs_tutorial_test3.sh`
    
 2. Set up a cron task to run periodically:<br/>
-   On Hercules, cron is only available on the hercules-login-1 node<br/>
-   $ ssh hercules-login-1<br/>
-   $ crontab -e <br/>
+   On Hercules, cron is only available on the hercules-login-1 node
+   ```
+   $ ssh hercules-login-1
+   $ crontab -e
+   ```
    > */4 * * * * /bin/sh -l -c /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test3.sh >> /path-of-hafs-directory/rocoto/cronjob_hafs_tutorial_test3.log 2>&1
- <br/>
 
-The cronjob driver should also have submitted the launch or other jobs/tasks, including tasks atm_init, atm_vi, ocn_prep, analysis_merge, ocn_post.<br/>
+The cronjob driver should also have submitted the launch or other jobs/tasks, including tasks `atm_init`, `atm_vi`, `ocn_prep`, `analysis_merge`, `ocn_post`.
 
 ![Picture10](https://github.com/user-attachments/assets/34a1593b-eefc-4b2a-a910-bd9a8cc8f0da)
 
 
 #### Plotting VI binary output files 
 
-To plot the final VI and GFS analysis field before VI with the following steps:<br/>
+To plot the final VI and GFS analysis field before VI with the following steps:
 
-1. Copy _Copyexec.sh_ to your atm_vi directory (e.g., /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id/atm_vi) from /work2/noaa/hwrf/noscrub/jhshin/VI_Hercules/Copyexec.sh on Hercules.  <br/>
-2. Run _Copyexec.sh_ to copy the necessary executable files that can plot the VI binary output files <br/>
-3. Run the script file _Runexec.sh_ <br/>
-4. Use GrADS and ctl files to plot the VI output <br/>
-   * Plot-storm_anl_combine.ctl (Final VI output) <br/>
-   * Plot-vi_inp_30deg0p02.ctl (GFS analysis field before VI) <br/>
-More information about GrADS: http://cola.gmu.edu/grads/gadoc/gadoc.php. <br/>
+1. Copy _Copyexec.sh_ to your atm_vi directory (e.g., /CDSCRUB_directory/experiment_name/cycle_date_and_time/storm_id/atm_vi) from /work2/noaa/hwrf/noscrub/jhshin/VI_Hercules/Copyexec.sh on Hercules.
+2. Run _Copyexec.sh_ to copy the necessary executable files that can plot the VI binary output files
+3. Run the script file `Runexec.sh`
+4. Use GrADS and ctl files to plot the VI output
+   * Plot-storm_anl_combine.ctl (Final VI output)
+   * Plot-vi_inp_30deg0p02.ctl (GFS analysis field before VI)
+More information about GrADS: http://cola.gmu.edu/grads/gadoc/gadoc.php.
+
 #### Turning on DA
 
-The cronjob driver of Test 3, contains a section that allows to run the test using data assimilation.The workflow will look as following:<br/>
+The cronjob driver of Test 3, contains a section that allows to run the test using data assimilation. The workflow will look as following:
 
 ```mermaid
 graph LR;
@@ -588,11 +633,11 @@ graph LR;
     cleanup--->|next forecast cycle|launch;
 ```
 
-To enable the data assimilation configuration follow the next steps:<br/>
+To enable the data assimilation configuration follow the next steps:
 
-1. Check and edit cronjob_hafs_tutorial_test3.sh to use ../parm/tutorial/hafs_tutorial_test3a.conf <br/>
-2. Review configuration file ../parm/tutorial/hafs_tutorial_test3a.conf<br/>
-3. Run the cronjob driver<br/>
+1. Check and edit `cronjob_hafs_tutorial_test3.sh` to use `../parm/tutorial/hafs_tutorial_test3a.conf`
+2. Review configuration file `../parm/tutorial/hafs_tutorial_test3a.conf`
+3. Run the cronjob driver
 
 Now, on top of Test 3, data assimilation through GSI is further turned on. More information on DA with application to HAFS can be found [here](https://vlab.noaa.gov/documents/17693964/37831891/Jason_Sippel_and_Yonghui_Weng_1_Overview_on_Hurricane_DA.pdf) and the practical session [here](https://vlab.noaa.gov/documents/17693964/37831891/JungHoon_Shin_Maria_Aristizabal_Bin_Liu_2_Practical_session_coupled_configuration_with_VI_a.pdf). <br/>
 
@@ -607,24 +652,26 @@ HAFS graphics are run for every storm and forecast cycle. For active storms, gra
 The python scripts used to generate the graphs are located in the following Github repository:<br/>
 https://github.com/hafs-community/hafs_graphics<br/>
 
-To clone the repository in your local directory:<br/>
-$ mkdir hafs_graphics<br/>
-$ cd hafs_graphics<br/>
-$ git clone -b feature/hafs.v2.0.1 https://github.com/hafs-community/hafs_graphics.git ./<br/>
+To clone the repository in your local directory:
+```
+$ mkdir hafs_graphics
+$ cd hafs_graphics
+$ git clone -b feature/hafs.v2.0.1 https://github.com/hafs-community/hafs_graphics.git .
+```
 
 The graphics that can be generated include: 
-* ATCF - To plot track and intensity <br/>
-* Atmos - To plot variables like mean sea level pressure, surface temperature, heat fluxes, vertical wind shear<br/>
-* Ocean - To plot sea surface temperature, sea surface salinity, ocean heat content <br/>
+* ATCF - To plot track and intensity
+* Atmos - To plot variables like mean sea level pressure, surface temperature, heat fluxes, vertical wind shear
+* Ocean - To plot sea surface temperature, sea surface salinity, ocean heat content
 
 
 HAFS graphics can be run as part of the HAFS workflow. To do so, turn on emcgraphics by adding config.run_emcgraphics=yes into the cronjob driver, for example: 
-> ./run_hafs.py ${opts} 2021082712 09L HISTORY ${confopts} **config.run_emcgraphics=yes** <br/>
+> ./run_hafs.py ${opts} 2021082712 09L HISTORY ${confopts} **config.run_emcgraphics=yes**
 
-It can also be run from the HAFS graphics package, using the following drivers in _/path-of-hafs-directory/hafs_graphics/run_: 
-* jobhafsATCF.sh <br/>
-* jobhafsatmos_orion.sh <br/>
-* jobhafsocean_orion.sh <br/>
+It can also be run from the HAFS graphics package, using the following drivers in `/path-of-hafs-directory/hafs_graphics/run`: 
+* jobhafsATCF.sh
+* jobhafsatmos_orion.sh
+* jobhafsocean_orion.sh
 
 _Note: Before running the scripts it is necessary to make some modifications and to load graphics.run.hercules module_.
 
@@ -632,23 +679,26 @@ These drivers are platform dependent.
 
 Lastly, you can run the Python scripts manually. 
 
-1. Load the Python environment:<br/>
-   $ module purge<br/>
-   $ module use /path-of-hafs-graphics/modulefiles<br/>
-   $ module load graphics.run.hercules<br/>
-   $ module list<br/>
+1. Load the Python environment:
+   ```
+   $ module purge
+   $ module use /path-of-hafs-graphics/modulefiles
+   $ module load graphics.run.hercules
+   $ module list
+   ```
 
 2. Locate the Python code:
-   $ cd /path-of-hafs-graphics/ush/python/<br/>
+   `$ cd /path-of-hafs-graphics/ush/python/`
 
-   There are three directories: _ATCF, atmos, ocean_.
-   Using the ocean directory as an example, it contains:<br/>
-   - plot_* files: scripts that produce the figures<br/>
-   - plot_ocean.yml: file that needs to be edited with the location of the HAFS output and storm information<br/>
+   There are three directories: `ATCF`, `atmos`, `ocean`.
+   Using the ocean directory as an example, it contains:
+   - `plot_*` files: scripts that produce the figures
+   - `plot_ocean.yml`: file that needs to be edited with the location of the HAFS output and storm information
 
 3. Edit the plot_ocean.yml: 
-
-   $ vi plot_ocean.yml<br/>
+   ```
+   $ vi plot_ocean.yml
+   ```
    > stormModel: HFSA<br/>
     stormName: IDA<br/>
     stormID: 09L<br/>
@@ -659,7 +709,9 @@ Lastly, you can run the Python scripts manually.
     COMhafs: /work2/noaa/hwrf/tutorial/scrub/bliu/hafs_202405_tutorial_test4/com/2021082712/09L<br/>
     cartopyDataDir: /work/noaa/hwrf/noscrub/local/share/cartopy<br/>
 
-4. Run a Python script:<br/>
-  $ ipython <br/>
-  $ run plot_sst.py<br/>
-  $ display IDALIA10L.2023082718.HFSA.ocean.sst.f024.png<br/>
+4. Run a Python script:
+   ```
+   $ ipython
+   $ run plot_sst.py
+   $ display IDALIA10L.2023082718.HFSA.ocean.sst.f024.png
+   ```
