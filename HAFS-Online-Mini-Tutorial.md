@@ -21,11 +21,11 @@ Hercules/Orion login nodes are available externally via SSH:
 
 After logging into Hercules/Orion, the next step is to set up the proper shell environment. To do so, you can edit and source ~/.bashrc:
 
-$ vi ~/.bashrc <br/>
+`$ vi ~/.bashrc` <br/>
 > module use /apps/contrib/modulefiles <br/>
 module load rocoto <br/>
 
-$ source ~/.bashrc
+`$ source ~/.bashrc`
 
 ## Downloading, building and installing HAFS
 
@@ -35,48 +35,54 @@ This section provides the instructions to obtain the source code from the HAFS G
 
 Before cloning the HAFS repository, you will need to create a directory to copy the source code and run HAFS to keep the tutorial tests separate from other work: 
 
+```
 $ mkdir -p /path-of-hafs-directory/<br/>
 $ cd /path-of-hafs-directory/<br/>
-
+```
 
 ### 2. Cloning the HAFS Github repository
 
 Once you are in the directory where you want to copy the source code, the next step is to clone the source code from the HAFS Github repository using the following command:<br/>
 
-$ git clone <-b BRANCH> --recursive https://github.com/hafs-community/HAFS.git ./
+```
+$ git clone -b <BRANCH> --recursive https://github.com/hafs-community/HAFS.git ./
+```
 
 The BRANCH for this tutorial is [feature/hafs-ncas-m](https://github.com/hafs-community/HAFS/tree/feature/hafs-ncas-m).<br/>
-Simply set <-b BRANCH> option to the branch name. <br/>
+Simply set the `-b <BRANCH>` option to the branch name. <br/>
 
-For example: _$ git clone -b feature/hafs-ncas-m --recursive https://github.com/hafs-community/HAFS.git ./_ <br/>
+For example: `$ git clone -b feature/hafs-ncas-m --recursive https://github.com/hafs-community/HAFS.git ./`
 
-This HAFS online mini tutorial is based on the HFIP NCAS-M HAFS Summer Colloquium. More information about the HFIP NCAS-M HAFS Summer Colloquium can be found on the [HFIP webpage](https://vlab.noaa.gov/web/osti-modeling/hfip/ncas-m-hafs-summer-colloquium/2024). <br/>
+This HAFS online mini tutorial is based on the HFIP NCAS-M HAFS Summer Colloquium. More information about the HFIP NCAS-M HAFS Summer Colloquium can be found on the [HFIP webpage](https://vlab.noaa.gov/web/osti-modeling/hfip/ncas-m-hafs-summer-colloquium/2024).
 
 ### 3. Building and installing HAFS
 
 After cloning and checking out the tutorial branch, go to the sorc directory to build and install HAFS:<br/>
 
+```
 $ cd /path-of-hafs-directory/sorc<br/>
-$ ./install_hafs.sh > install_hafs.log 2>&1<br/>
+$ ./install_hafs.sh > install_hafs.log 2>&1
+```
 
-This step could take ~30 mins or longer. If you got any errors during this step, look into the '/sorc/logs' directory.<br/>
+This step could take ~30 mins or longer. If you got any errors during this step, look into the `/sorc/logs` directory.
 
-The install_hafs.sh script conducts the following steps:<br/>
-- Runs ./build_all.sh to build executables for all HAFS subcomponents and tools
-* Runs build_forecast.sh, build_post.sh, build_tracker.sh, build_utils.sh, build_tools.sh, build_gsi.sh, build_hycom_utils.sh, build_ww3_utils.sh
-- The above build_*.sh can also run individually to build the specific subcomponent only
-* Runs ./install_all.sh to copy and install all executables
-- Runs ./link_fix.sh to link fix directories and files
-* Copies platform specific system.conf file
+The `install_hafs.sh` script conducts the following steps:
+- Runs `./build_all.sh` to build executables for all HAFS subcomponents and tools
+  * Runs `build_forecast.sh`, `build_post.sh`, `build_tracker.sh`, `build_utils.sh`, `build_tools.sh`, `build_gsi.sh`, `build_hycom_utils.sh`, `build_ww3_utils.sh`
+  * The above `build_*.sh` scripts can also run individually to build the specific subcomponent only
+- Runs `./install_all.sh` to copy and install all executables
+- Runs `./link_fix.sh` to link fix directories and files
+  * Copies platform specific `system.conf` file
 
 
 ### 4. Configuring and running HAFS
 
 After successfully installing HAFS, check and edit HAFS system.conf, and ensure that it has the appropriate configuration:<br/>
 
-$ cd /path-of-hafs-directory/parm<br/>
-$ vi system.conf<br/>
-
+```
+$ cd /path-of-hafs-directory/parm
+$ vi system.conf
+```
 
 For example:<br/>
 >disk_project=hwrf<br/>
@@ -100,20 +106,22 @@ _CDSCRUB: Scrubbed directory for large work files. If scrub is set to yes, this 
 
 To run HAFS, go to the /rocoto directory to modify the workflow driver (e.g. cronjob_hafs.sh). Make sure HOMEhafs is correct.<br/>
 
-$ cd /path-of-hafs-directory/rocoto<br/>
-$ vi cronjob_hafs.sh <br/>
+```
+$ cd /path-of-hafs-directory/rocoto
+$ vi cronjob_hafs.sh
+```
 
 After modifying the script, you can repeat running the driver periodically, or add it as a cron task to advance the workflow.<br/>
 1. Manually:<br/>
-   $ ./cronjob_hafs.sh
+   `$ ./cronjob_hafs.sh`
    
 2. Set up a cron task to run periodically:<br/>
-   $ crontab -e <br/>
+   `$ crontab -e`
    > */5 * * * * /path-of-hafs-directory/rocoto/cronjob_hafs.sh<br/>
 
 
-To set up the cron task you need to login login-node-1. This can be done with the following command:<br/>
-$ ssh hercules-login-1<br/>
+To set up the cron task you need to log in to login-node-1. This can be done with the following command:<br/>
+`$ ssh hercules-login-1`
 
 
 ### 5. Input Data
@@ -128,18 +136,18 @@ Users will need the datasets listed below as input to HAFS system:
 
 Users need to stage input datasets on disk to work on the tutorial. A case from Hurricane Ida (2021), initialized on August 27, 2021, 12 UTC, is used for this online tutorial and the necessary input datasets are available on Orion/Hercules supercomputer. PLEASE DO NOT COPY to your working directory. The tutorial will provide instructions on how to configure the input data location on disk.
 
-These datasets must be stored following a specific directory structure in a disk accessible by the HAFS scripts. This directory structure is listed below:
+These datasets must be stored following a specific directory structure in a disk location accessible by the HAFS scripts. This directory structure is listed below:
 
 - SYNDAT-PLUS/ --> Contains TC Vitals 
 - gfs.{YYYYMMDD}/{HH}/atmos --> GFS initial and forecast times files in netcdf/grib2 format (0h) and grib2 format 6-129 h 
-- rtofs.{YYYYMMDD}/  --> RTOFS initial and forecast times files<br/>  
-- gdas.{YYYYMMDD}/{HH}/atmos/ --> Previous 6 h GDAS 3-, 6- and 9 h forecast<br/>
-- enkfgdas.{YYYYMMDD}/{HH}/atmos/mem{ENS}/ --> Previous 6 h GDAS 3-, 6- and 9 h forecast, ENS=001,002, ... 080<br/>
+- rtofs.{YYYYMMDD}/  --> RTOFS initial and forecast times files
+- gdas.{YYYYMMDD}/{HH}/atmos/ --> Previous 6 h GDAS 3-, 6- and 9 h forecast
+- enkfgdas.{YYYYMMDD}/{HH}/atmos/mem{ENS}/ --> Previous 6 h GDAS 3-, 6- and 9 h forecast, ENS=001,002, ... 080
 
-The default input locations are specified in ./parm/system.conf:
-- syndat=/work/noaa/hwrf/noscrub/input/SYNDAT-PLUS<br/>
-- COMgfs/work/noaa/hwrf/noscrub/hafs-input/COMGFSv16<br/>
-- COMrtofs=/work/noaa/hwrf/noscrub/hafs-input/COMRTOFSv2<br/>  
+The default input locations are specified in `./parm/system.conf`:
+- syndat=/work/noaa/hwrf/noscrub/input/SYNDAT-PLUS
+- COMgfs/work/noaa/hwrf/noscrub/hafs-input/COMGFSv16
+- COMrtofs=/work/noaa/hwrf/noscrub/hafs-input/COMRTOFSv2
 
 Users need to change these directories if they provide their own input files.
 
